@@ -129,9 +129,6 @@ file:
     GPG_KEY_ID={key ID of GPG key to use (as listed in 'gpg --list-keys')}
     GPG_KEY_PASS={password for GPG key}
 
-[debsigs](https://gitlab.com/debsigs/debsigs/tags) must be installed and in the
-`PATH`.
-
 Signing the Mac Package/DMG
 ---------------------------
 
