@@ -1,0 +1,23 @@
+set -u
+set -e
+
+SCRIPTDIR=`dirname $0`
+
+if [ $# -lt 1 ]; then
+	echo "USAGE: $0 <file>"
+	exit 1
+fi
+
+FILE=$1
+
+if [ -f $SCRIPTDIR/gpgsign ]; then
+	. $SCRIPTDIR/gpgsign
+	if [ -f $FILE.sig ]; then
+		rm -f $FILE.sig
+	fi
+	gpg --pinentry-mode loopback --batch --default-key "$GPG_KEY_ID" \
+		--passphrase "$GPG_KEY_PASS" --detach-sig $FILE \
+		|| gpg --batch --default-key "$GPG_KEY_ID" --passphrase "$GPG_KEY_PASS" \
+			--detach-sig $FILE
+	gpg --verify $FILE.sig
+fi

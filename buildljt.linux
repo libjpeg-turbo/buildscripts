@@ -110,10 +110,7 @@ ninja deb
 export NUMCPUS=`grep -c '^processor' /proc/cpuinfo`
 ctest -j$NUMCPUS
 mv libjpeg-turbo-official_[0-9]*_$DEB64.deb $OUTDIR/files/
-if [ -f $SCRIPTDIR/gpgsign ]; then
-	. $SCRIPTDIR/gpgsign
-	expect $SCRIPTDIR/debsign "$GPG_KEY_PASS" "$GPG_KEY_ID" $OUTDIR/files/libjpeg-turbo-official_[0-9]*_$DEB64.deb
-fi
+$SCRIPTDIR/gpgsignfile $OUTDIR/files/libjpeg-turbo-official_[0-9]*_$DEB64.deb
 popd
 
 echo Creating $DEB32 binary DEB ...
@@ -128,11 +125,9 @@ mv libjpeg-turbo-official_[0-9]*_$DEB32.deb $OUTDIR/files/
 if [ "$DEB64" = "amd64" ]; then
 	mv libjpeg-turbo-official32_[0-9]*_$DEB64.deb $OUTDIR/files/
 fi
-if [ -f $SCRIPTDIR/gpgsign ]; then
-	expect $SCRIPTDIR/debsign "$GPG_KEY_PASS" "$GPG_KEY_ID" $OUTDIR/files/libjpeg-turbo-official_[0-9]*_$DEB32.deb
-	if [ "$DEB64" = "amd64" ]; then
-		expect $SCRIPTDIR/debsign "$GPG_KEY_PASS" "$GPG_KEY_ID" $OUTDIR/files/libjpeg-turbo-official32_[0-9]*_$DEB64.deb
-	fi
+$SCRIPTDIR/gpgsignfile $OUTDIR/files/libjpeg-turbo-official_[0-9]*_$DEB32.deb
+if [ "$DEB64" = "amd64" ]; then
+	$SCRIPTDIR/gpgsignfile $OUTDIR/files/libjpeg-turbo-official32_[0-9]*_$DEB64.deb
 fi
 popd
 
@@ -153,9 +148,7 @@ if [ "$RPM64" != "$RPMA64" -a "$DEB64" != "$DEBA64" ]; then
 	fi
 	ninja deb
 	mv libjpeg-turbo-official_[0-9]*_$DEBA64.deb $OUTDIR/files/
-	if [ -f $SCRIPTDIR/gpgsign ]; then
-		expect $SCRIPTDIR/debsign "$GPG_KEY_PASS" "$GPG_KEY_ID" $OUTDIR/files/libjpeg-turbo-official_[0-9]*_$DEBA64.deb
-	fi
+	$SCRIPTDIR/gpgsignfile $OUTDIR/files/libjpeg-turbo-official_[0-9]*_$DEBA64.deb
 	popd
 
 fi
